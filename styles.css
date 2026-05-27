@@ -6817,6 +6817,35 @@ body,
   color:#315fdf;
   cursor:pointer;
 }
+.fa-xmark:before{content:"\f00d"}
+.recent-table th:last-child,
+.recent-table td:last-child{
+  text-align:center !important;
+  width:68px !important;
+}
+.recent-clear-button{
+  align-items:center;
+  background:#fff;
+  border:1px solid #cbd6e3;
+  border-radius:4px;
+  color:#5b6678;
+  cursor:pointer;
+  display:inline-flex;
+  height:26px;
+  justify-content:center;
+  padding:0;
+  width:26px;
+}
+.recent-clear-button:hover{
+  background:#fff4f2;
+  border-color:#e2a39a;
+  color:#b42318;
+}
+.recent-empty{
+  color:#66758d !important;
+  font-style:italic;
+  text-align:center !important;
+}
 @media(max-width:720px){
   .ask-cirrus-button span{
     display:none !important;

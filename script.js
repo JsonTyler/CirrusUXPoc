@@ -1170,7 +1170,7 @@ document.addEventListener('click',(e)=>{
         <section class="recent-dashboard">
           <article class="card recent-list">
             <div class="section-header"><div class="recent-section-title">Recently Opened</div><span>Payroll</span></div>
-            <table class="poc-table"><thead><tr><th>Page</th><th>Area</th><th>Opened</th><th>Signal</th></tr></thead><tbody><tr><td>Employee Search</td><td>Payroll</td><td>Today</td><td><span class="status-pill">Active</span></td></tr><tr><td>Direct Deposits</td><td>Payroll</td><td>Today</td><td><span class="status-pill warm">Review</span></td></tr><tr><td>W 2 Adjustments</td><td>Compliance</td><td>Yesterday</td><td><span class="status-pill">Draft</span></td></tr><tr><td>Washington Retirement</td><td>Compliance</td><td>Yesterday</td><td><span class="status-pill">Filed</span></td></tr><tr><td>Payroll Register</td><td>Reports</td><td>May 24</td><td><span class="status-pill">Ready</span></td></tr></tbody></table>
+            <table class="poc-table recent-table"><thead><tr><th>Page</th><th>Area</th><th>Opened</th><th>Clear</th></tr></thead><tbody><tr><td>Employee Search</td><td>Payroll</td><td>Today</td><td><button class="recent-clear-button" type="button" data-clear-recent aria-label="Remove Employee Search from recent pages"><i class="fa fa-xmark"></i></button></td></tr><tr><td>Direct Deposits</td><td>Payroll</td><td>Today</td><td><button class="recent-clear-button" type="button" data-clear-recent aria-label="Remove Direct Deposits from recent pages"><i class="fa fa-xmark"></i></button></td></tr><tr><td>W 2 Adjustments</td><td>Compliance</td><td>Yesterday</td><td><button class="recent-clear-button" type="button" data-clear-recent aria-label="Remove W 2 Adjustments from recent pages"><i class="fa fa-xmark"></i></button></td></tr><tr><td>Washington Retirement</td><td>Compliance</td><td>Yesterday</td><td><button class="recent-clear-button" type="button" data-clear-recent aria-label="Remove Washington Retirement from recent pages"><i class="fa fa-xmark"></i></button></td></tr><tr><td>Payroll Register</td><td>Reports</td><td>May 24</td><td><button class="recent-clear-button" type="button" data-clear-recent aria-label="Remove Payroll Register from recent pages"><i class="fa fa-xmark"></i></button></td></tr></tbody></table>
           </article>
           <article class="card recent-rail">
             <div class="section-header"><h3>Frequent</h3><span>7 days</span></div>
@@ -2477,4 +2477,25 @@ document.addEventListener('click',(e)=>{
     askRender();
     if(sheet.classList.contains('is-open')) syncAskCirrus();
   };
+})();
+
+/* Recent page row clearing. */
+(function(){
+  document.addEventListener('click',e=>{
+    const clear=e.target.closest('[data-clear-recent]');
+    if(!clear) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const row=clear.closest('tr');
+    const tbody=row?.parentElement;
+    row?.remove();
+    const count=document.querySelector('#mainView[data-demo-page="Recent"] .home-count');
+    if(count){
+      const next=Math.max(0,(parseInt(count.textContent,10)||0)-1);
+      count.textContent=String(next);
+    }
+    if(tbody && !tbody.querySelector('tr')){
+      tbody.innerHTML='<tr><td colspan="4" class="recent-empty">No recent pages to display</td></tr>';
+    }
+  },true);
 })();
