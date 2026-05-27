@@ -6846,6 +6846,95 @@ body,
   font-style:italic;
   text-align:center !important;
 }
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .demo-page{
+  gap:10px;
+  padding:14px 18px 12px;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .home-title-row{
+  margin-bottom:0;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-dashboard{
+  gap:10px;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.34fr);
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .card.recent-list,
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .card.recent-rail,
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .quick-access{
+  padding:10px 12px;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-list{
+  padding:0;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-list .section-header{
+  padding:10px 12px 0;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .poc-table th,
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .poc-table td{
+  font-size:12px !important;
+  padding:7px 8px !important;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-clear-button{
+  height:24px;
+  width:24px;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-rail{
+  gap:6px;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .recent-rail button{
+  min-height:34px;
+  padding:6px 0;
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .quick-grid{
+  gap:8px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+:root[data-compact-enabled='true'] #mainView[data-demo-page='Recent'] .quick-grid button{
+  min-height:40px;
+  padding:8px 10px;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .demo-page{
+  gap:18px;
+  padding:28px 32px 24px;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-dashboard{
+  gap:18px;
+  grid-template-columns:minmax(0,1fr) minmax(380px,.42fr);
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .card.recent-list,
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .card.recent-rail,
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .quick-access{
+  padding:18px 20px;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-list{
+  padding:0;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-list .section-header{
+  padding:18px 20px 0;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .poc-table th,
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .poc-table td{
+  font-size:14px !important;
+  padding:12px 14px !important;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-clear-button{
+  height:32px;
+  width:32px;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-rail{
+  gap:12px;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .recent-rail button{
+  min-height:48px;
+  padding:12px 0;
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .quick-grid{
+  gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+:root[data-compact-enabled='false'] #mainView[data-demo-page='Recent'] .quick-grid button{
+  min-height:56px;
+  padding:12px 14px;
+}
 @media(max-width:720px){
   .ask-cirrus-button span{
     display:none !important;

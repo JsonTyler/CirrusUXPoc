@@ -1166,7 +1166,7 @@ document.addEventListener('click',(e)=>{
   function conciseRecent(){
     return `
       <section class="demo-page">
-        <div class="home-title-row"><h2>Recent</h2><span class="home-count">8</span></div>
+        <div class="home-title-row"><h2>Recent</h2><span class="home-count">5</span></div>
         <section class="recent-dashboard">
           <article class="card recent-list">
             <div class="section-header"><div class="recent-section-title">Recently Opened</div><span>Payroll</span></div>
@@ -2481,11 +2481,12 @@ document.addEventListener('click',(e)=>{
 
 /* Recent page row clearing. */
 (function(){
-  document.addEventListener('click',e=>{
-    const clear=e.target.closest('[data-clear-recent]');
+  function clearRecentRow(e,button){
+    const clear=button || e.currentTarget || e.target.closest('[data-clear-recent]');
     if(!clear) return;
     e.preventDefault();
     e.stopPropagation();
+    e.stopImmediatePropagation?.();
     const row=clear.closest('tr');
     const tbody=row?.parentElement;
     row?.remove();
@@ -2497,5 +2498,21 @@ document.addEventListener('click',(e)=>{
     if(tbody && !tbody.querySelector('tr')){
       tbody.innerHTML='<tr><td colspan="4" class="recent-empty">No recent pages to display</td></tr>';
     }
-  },true);
+  }
+
+  function wireRecentClearButtons(){
+    document.querySelectorAll('[data-clear-recent]').forEach(btn=>{
+      if(btn.dataset.clearWired==='1') return;
+      btn.dataset.clearWired='1';
+      btn.addEventListener('click',clearRecentRow,true);
+    });
+  }
+
+  document.addEventListener('click',e=>clearRecentRow(e),true);
+  const recentClearRender=render;
+  render=function(){
+    recentClearRender();
+    wireRecentClearButtons();
+  };
+  wireRecentClearButtons();
 })();
