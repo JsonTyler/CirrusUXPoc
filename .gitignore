@@ -1,0 +1,6 @@
+outputs/
+*.log
+
+# Local presentation/review artifacts
+Cirrus_POC_Propagation_Strategy.pptx
+Cirrus_POC_Propagation_Strategy_Analysis.md

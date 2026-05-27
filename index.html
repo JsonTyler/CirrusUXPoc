@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payroll Navigation POC</title>
+  <link rel="stylesheet" href="styles.css?v=compact-enterprise-53" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="topbar-menu" type="button" aria-label="Open navigation"><i class="fa fa-bars"></i></button>
+      <div class="brand"><span class="springbrook-mark">Springbrook</span><strong>Springbrook Township CooperSpur - LargeDB</strong></div>
+      <div class="top-actions" aria-label="Header actions"><button id="askCirrusButton" class="ask-cirrus-button" type="button"><i class="fa fa-sparkles"></i><span>Ask Cirrus</span></button><span title="Users"><i class="fa fa-users"></i></span><span title="Map"><i class="fa fa-map-location-dot"></i></span><span title="Console"><i class="fa fa-desktop"></i></span><span class="top-separator" aria-hidden="true"></span><span title="Timer"><i class="fa fa-stopwatch"></i></span><span title="Ideas"><i class="fa fa-lightbulb-on"></i></span><span title="Help"><i class="fa fa-question"></i></span><span class="has-badge" title="Alerts"><i class="fa fa-bell"></i><b>6</b></span><span title="User"><i class="fa fa-user"></i></span></div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="module-selector">
+          <button id="moduleToggle" class="module-current" type="button"><span class="module-badge">PR</span><strong>Payroll</strong><span class="module-chevrons">⌃<br>⌄</span></button>
+          <div id="moduleMenu" class="module-menu" aria-label="Module selector"></div>
+        </section>
+        <nav id="sideNav" class="side-nav" aria-label="Payroll prototype navigation"></nav>
+      </aside>
+      <main class="content">
+        <section class="hero-panel">
+          <div><p class="eyebrow">Payroll navigation modernization POC</p><h1>Before versus After navigation flow</h1><p>Before, Payroll navigation behaves like a long sitemap. After, Payroll Home becomes the work launcher and low frequency pages move into searchable hubs.</p></div>
+          <div class="segmented" role="group" aria-label="Demo mode"><button id="beforeBtn" type="button">Before</button><button id="afterBtn" type="button">After</button></div>
+        </section>
+        <section class="summary-panel"><article><strong>Before</strong><span>Side nav carries high frequency work, reports, setup, utilities, and state pages in one scroll-heavy list.</span></article><article><strong>After</strong><span>Major work areas stay in the nav while state, report, maintenance, utility, and admin details live in hubs.</span></article></section>
+        <div id="mainView" class="view-stack"></div>
+      </main>
+    </div>
+  </div>
+  <aside id="askCirrusSheet" class="ask-cirrus-sheet" aria-labelledby="askCirrusTitle" aria-hidden="true">
+    <header class="ask-cirrus-header">
+      <div>
+        <p>Cirrus context assistant</p>
+        <h2 id="askCirrusTitle">Ask Cirrus</h2>
+      </div>
+      <button id="askCirrusClose" class="ask-cirrus-close" type="button" aria-label="Close Ask Cirrus">&times;</button>
+    </header>
+    <section class="ask-cirrus-context" aria-label="Context sent to Cirrus">
+      <span>Context</span>
+      <div id="askCirrusContext"></div>
+    </section>
+    <section id="askCirrusMessages" class="ask-cirrus-messages" aria-live="polite"></section>
+    <footer class="ask-cirrus-composer">
+      <textarea id="askCirrusInput" rows="3" placeholder="Ask a question about this page..."></textarea>
+      <div>
+        <button id="askCirrusSend" class="primary-button" type="button">Send</button>
+        <button id="askCirrusClear" class="ask-cirrus-secondary" type="button">Clear</button>
+      </div>
+    </footer>
+  </aside>
+  <div id="askCirrusScrim" class="ask-cirrus-scrim" hidden></div>
+  <div id="modal" class="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-header"><h2 id="modalTitle">Example Page Modal</h2><button id="modalX" class="modal-x" type="button" aria-label="Close modal">&times;</button></div><p>This modal is page local. The navigation redesign does not depend on modal routing.</p><footer><button id="modalClose" class="primary-button" type="button">Close</button></footer></section></div>
+  <script src="script.js?v=compact-enterprise-53"></script>
+</body>
+</html>
+
