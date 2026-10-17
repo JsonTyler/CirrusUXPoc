@@ -14,6 +14,14 @@ The POC is not a production implementation. It is a demo artifact for showing ho
 - **Employee Search pilot:** Employee Search demonstrates the highest-value page-specific pattern: a split pane that keeps the result grid and employee detail visible together.
 - **Ask Cirrus side sheet:** A contextual assistant sheet opens with current module, page, layout, and selected employee context.
 
+## Technologies
+
+HTML, CSS, and JavaScript. The prototype runs entirely in the browser.
+
+## Portfolio context
+
+This artifact demonstrates UX exploration, interaction design, and a proposed incremental rollout. The before/after interactions illustrate design intent; they do not establish measured usability gains or production delivery.
+
 ## Files
 
 - `index.html` - static app shell
